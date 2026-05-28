@@ -15,26 +15,39 @@
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  background:
-    radial-gradient(circle at 20% 12%, rgba(255, 255, 255, 0.28), transparent 24rem),
-    linear-gradient(135deg, rgba(66, 60, 49, 0.08), transparent 32%),
-    var(--desk);
+  background: var(--desk);
   font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -2rem;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0.26;
-  background-image:
+  background: url("DesignMoodboard.png") center / cover no-repeat;
+  filter: blur(10px) saturate(0.72) contrast(0.92) brightness(1.04);
+  opacity: 0.42;
+  transform: scale(1.04);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 43%, rgba(246, 240, 229, 0.22), transparent 21rem),
+    radial-gradient(circle at 20% 12%, rgba(255, 255, 255, 0.26), transparent 24rem),
+    linear-gradient(135deg, rgba(66, 60, 49, 0.2), rgba(201, 190, 173, 0.42)),
     linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
     linear-gradient(90deg, rgba(78, 70, 58, 0.11) 1px, transparent 1px);
-  background-size: 38px 38px;
+  background-size: auto, auto, auto, 38px 38px, 38px 38px;
   mix-blend-mode: soft-light;
 }
 
@@ -49,6 +62,7 @@ button {
 
 .desk {
   position: relative;
+  z-index: 1;
   min-height: 100vh;
   overflow: hidden;
   padding: clamp(1rem, 3vw, 2.5rem);
@@ -121,6 +135,7 @@ button {
   aspect-ratio: 0.78;
   transform: rotateX(8deg) rotateZ(-1.2deg);
   transform-style: preserve-3d;
+  filter: drop-shadow(0 2.8rem 3.8rem rgba(42, 35, 26, 0.28));
 }
 
 .binder {
